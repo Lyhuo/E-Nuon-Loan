@@ -1,0 +1,851 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22lg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ffd76a%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%23f29b1d%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2248%22%20height%3D%2248%22%20rx%3D%2214%22%20fill%3D%22url%28%23lg%29%22/%3E%3Ccircle%20cx%3D%2224%22%20cy%3D%2231%22%20r%3D%2210%22%20fill%3D%22%230b3d2e%22/%3E%3Cpath%20d%3D%22M24%2036V26M20%2030h6a2.5%202.5%200%20010%205h-6%22%20stroke%3D%22%23ffd76a%22%20stroke-width%3D%222%22%20fill%3D%22none%22/%3E%3Cpath%20d%3D%22M24%2021V12M24%2015c-1-5-6-7-11-6%201%205%205%208%2011%206zM24%2013c1-4%205-6%2010-5-1%204-4%207-10%205z%22%20fill%3D%22%230b3d2e%22%20stroke%3D%22%230b3d2e%22%20stroke-width%3D%222%22%20stroke-linejoin%3D%22round%22/%3E%3C/svg%3E">
+<title>ប្រព័ន្ធគ្រប់គ្រងប្រាក់កម្ចី</title>
+<link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600;700&family=Moul&display=swap" rel="stylesheet">
+<style>
+:root{--g:#0f6b4f;--gd:#0a4a37;--bg:#f3f5f4;--c:#fff;--t:#1c2521;--m:#66736d;--b:#dbe2df;--r:#b3261e;--o:#a85d00}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--t);font:15px/1.7 'Kantumruy Pro','Khmer OS Siemreap',sans-serif}
+header{background:var(--gd);color:#fff;padding:10px 16px}
+header b{font-family:Moul,serif;font-weight:400;font-size:17px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+nav button{background:transparent;color:#fff;border:1px solid #ffffff55}
+nav button.on{background:#fff;color:var(--gd)}
+main{max-width:1100px;margin:auto;padding:16px}
+h2{margin:8px 0 12px;font-size:20px}h3{margin:0 0 8px;font-size:16px}
+.card{background:var(--c);border:1px solid var(--b);border-radius:10px;padding:14px;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.kpi span{color:var(--m);font-size:13px}.kpi b{display:block;font-size:19px}
+label{display:block;font-size:13px;color:var(--m)}
+input,select,textarea{width:100%;padding:8px;border:1px solid var(--b);border-radius:7px;font:inherit;background:#fff;color:var(--t)}
+button{font:inherit;padding:6px 13px;border-radius:7px;border:1px solid var(--g);background:var(--g);color:#fff;cursor:pointer}
+button.s{background:#fff;color:var(--g)}button.d{background:#fff;color:var(--r);border-color:var(--r)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:end;margin:8px 0}
+.row>div{min-width:150px}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid var(--b);padding:6px 8px;text-align:left;white-space:nowrap}
+th{background:#e8efec}td.n,th.n{text-align:right}
+.tag{padding:1px 8px;border-radius:20px;font-size:12px;background:#e8efec}
+.late{color:var(--r);font-weight:700}.warn{color:var(--o)}.muted{color:var(--m);font-size:13px}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap}
+.thumb{width:150px;border:1px solid var(--b);border-radius:8px;padding:6px;font-size:12px;background:#fff}
+.thumb img{width:100%;height:100px;object-fit:contain;cursor:pointer}
+canvas{border:1px dashed var(--m);border-radius:8px;background:#fff;touch-action:none;max-width:100%}
+
+:root{--g:#0f7a58;--gd:#0b3d2e;--gold:#f5b032;--bg:#f4f7f5;--c:#fff;--t:#17241f;--m:#64736c;--b:#e1e9e5;--r:#c0362c;--o:#a85d00}
+body{background:radial-gradient(900px 400px at 100% 0,#fff3d6 0,transparent 60%),radial-gradient(900px 500px at 0 100%,#dcf3e9 0,transparent 60%),var(--bg);background-attachment:fixed;min-height:100vh}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+header{position:fixed;inset:0 auto 0 0;width:232px;padding:18px 14px;background:linear-gradient(170deg,#0b3d2e,#0f6b4f 70%,#138a63);overflow-y:auto;z-index:5}
+.brand{display:flex;gap:10px;align-items:center}.logo{width:46px;height:46px;flex:none;filter:drop-shadow(0 4px 8px #0005)}
+header b{display:block;font-size:14px;line-height:1.7}
+nav{flex-direction:column;margin-top:22px}
+nav button{display:flex;gap:10px;align-items:center;justify-content:flex-start;border:0;text-align:left;padding:9px 12px;border-radius:12px;color:#d9efe6;box-shadow:none}
+nav button:hover{background:#ffffff1a;transform:translateX(3px)}
+nav button.on{background:linear-gradient(135deg,#ffd76a,#f5a623);color:#2b1d00;font-weight:700}
+main{margin:0 0 0 232px;max-width:1180px;padding:22px}
+@media(min-width:1440px){main{margin-left:calc(232px + (100vw - 232px - 1180px)/2)}}
+h2{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:var(--gd)}
+h3{display:flex;gap:8px;align-items:center;color:var(--gd)}
+.card{border-radius:18px;padding:16px;box-shadow:0 8px 24px #0b3d2e0d;animation:up .45s ease both}
+button{display:inline-flex;gap:7px;align-items:center;justify-content:center;border:0;border-radius:11px;padding:8px 15px;background:linear-gradient(135deg,#13956b,#0c6248);box-shadow:0 4px 12px #0f7a5833;transition:transform .15s,box-shadow .15s,background .2s}
+button:hover{transform:translateY(-2px);box-shadow:0 7px 16px #0f7a5840}
+button:active{transform:scale(.97)}
+button.s{background:#fff;color:var(--g);border:1px solid #bcd8cd;box-shadow:none}
+button.d{background:#fff;color:var(--r);border:1px solid #efc4c0;box-shadow:none}
+input,select,textarea{border-radius:11px;transition:border .2s,box-shadow .2s}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--g);box-shadow:0 0 0 3px #13956b26}
+th{background:#eaf5f0;color:var(--gd);border-color:var(--b)}
+table{border-collapse:separate;border-spacing:0;border:0}th,td{border-width:0 0 1px;border-style:solid;border-color:var(--b);padding:8px 10px}
+tr:hover td{background:#f7fbf9}
+.tag{display:inline-block;background:#e3f4ec;color:#0c6248;padding:2px 10px}.tag.late{background:#fde8e6;color:var(--r)}.tag.done{background:#eef0f4;color:#566}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.kpi{position:relative;overflow:hidden;color:#fff;border:0;transition:transform .2s}.kpi:hover{transform:translateY(-4px)}
+.kpi span{color:#ffffffdd}.kpi b{font-size:21px;line-height:1.6;position:relative}
+.kpi>svg.i{position:absolute;right:-8px;bottom:-10px;width:82px;height:82px;opacity:.18;stroke-width:1.5}
+.k0{background:linear-gradient(135deg,#13956b,#0b5a42)}.k1{background:linear-gradient(135deg,#3b82d6,#1f4f99)}.k2{background:linear-gradient(135deg,#e39a14,#b86200)}.k3{background:linear-gradient(135deg,#e4604f,#a82d3c)}.k4{background:linear-gradient(135deg,#8a63d2,#543a99)}
+.hero{display:flex;justify-content:space-between;align-items:center;gap:14px;background:linear-gradient(120deg,#0b3d2e,#13956b);color:#fff;border:0;overflow:hidden}
+.hero h2{color:#fff;margin:0;font-family:Moul,serif;font-weight:400;font-size:19px}.hero p{margin:6px 0 12px;color:#d9efe6}
+.hero svg.art{width:250px;max-width:38%;flex:none}
+.hero button{background:linear-gradient(135deg,#ffd76a,#f5a623);color:#2b1d00}.hero button.s{background:#ffffff1f;color:#fff;border-color:#ffffff55}
+.float{animation:float 3.5s ease-in-out infinite}.float2{animation:float 3.5s ease-in-out -1.7s infinite}
+.demo{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#fff7e3;border:1px dashed var(--gold);border-radius:14px;padding:8px 14px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:14px}.cols>.card{min-width:0}
+.bars{display:flex;gap:10px;align-items:flex-end;height:170px}
+.bar{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;color:var(--m)}
+.bar i{display:block;width:70%;max-width:44px;border-radius:8px 8px 3px 3px;background:linear-gradient(#ffd76a,#13956b);animation:grow .8s ease both;transform-origin:bottom}
+.meter{height:10px;border-radius:9px;background:#eaf0ed;overflow:hidden;margin:2px 0 10px}.meter i{display:block;height:100%;animation:wide .9s ease both;transform-origin:left}
+.av{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;color:#fff;font-weight:700;margin-right:8px;vertical-align:middle;object-fit:cover}
+@keyframes up{from{opacity:0;translate:0 14px}}
+@keyframes float{50%{translate:0 -8px}}
+@keyframes grow{from{scale:1 0}}
+@keyframes wide{from{scale:0 1}}
+@media(max-width:820px){
+ header{position:sticky;top:0;width:auto;inset:auto;padding:10px 12px}
+ nav{flex-direction:row;flex-wrap:nowrap;overflow-x:auto;margin-top:8px}nav button{white-space:nowrap}
+ main{margin:0;padding:12px}.cols{grid-template-columns:1fr}.hero svg.art{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.badge{margin-left:auto;background:#e4604f;color:#fff;border-radius:20px;font-size:11px;padding:0 7px;line-height:18px}
+.remind{border-color:#f5b032;border-width:2px}
+.ring{display:inline-flex;transform-origin:50% 0;animation:ring 1.8s ease-in-out infinite}
+@keyframes ring{0%,60%,100%{rotate:0deg}10%,30%{rotate:16deg}20%,40%{rotate:-16deg}}
+tr.sum td,tr.sum:hover td{background:#fff3d6;font-weight:700;border-top:2px solid var(--gold);color:var(--gd)}
+#logs td,#logs th{white-space:normal;padding:7px 6px}#logs td:first-child{width:92px}#logs button{padding:5px 9px;white-space:nowrap}
+#print{display:none}
+.doc{font-size:12px;line-height:1.65;color:#000}
+.doc h1,.doc h4{font-family:Moul,serif;font-weight:400;text-align:center;margin:2px}
+.doc h1{font-size:17px}.doc h4{font-size:14px}
+.doc table{font-size:12px}.doc th,.doc td{border:1px solid #444;padding:3px 6px}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-around;margin-top:10px;text-align:center;gap:8px;break-inside:avoid}
+.sign>div{width:30%;min-width:160px}
+.box{height:75px;display:flex;align-items:center;justify-content:center;gap:6px}
+.box img{max-height:72px;max-width:48%}
+@media print{
+ header,main{display:none!important}body{background:#fff;min-height:0}
+ #print{display:block}
+ @page{size:A4;margin:14mm}
+ tr{break-inside:avoid}
+ *{animation:none!important}
+ #print svg{display:none}#print .kpi{color:#000;background:none;box-shadow:none;padding:2px 0;margin:0}#print .kpi span{color:#000}#print .card{box-shadow:none;border:0;padding:4px 0}#print .av{display:none}#print tr:hover td{background:none}#print .doc th,#print .doc td{border:1px solid #444}#print .doc table{border-collapse:collapse}
+}
+</style>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 48 48" class="logo" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd76a"/><stop offset="1" stop-color="#f29b1d"/></linearGradient></defs><rect width="48" height="48" rx="14" fill="url(#lg)"/><circle cx="24" cy="31" r="10" fill="#0b3d2e"/><path d="M24 36V26M20 30h6a2.5 2.5 0 010 5h-6" stroke="#ffd76a" stroke-width="2" fill="none"/><path d="M24 21V12M24 15c-1-5-6-7-11-6 1 5 5 8 11 6zM24 13c1-4 5-6 10-5-1 4-4 7-10 5z" fill="#0b3d2e" stroke="#0b3d2e" stroke-width="2" stroke-linejoin="round"/></svg><div><b>ប្រព័ន្ធគ្រប់គ្រង<br>ប្រាក់កម្ចី</b></div></div><span id="mode" class="muted" style="color:#cfe5dc;font-size:11px"></span><nav id="nav"></nav></header>
+<main id="app">កំពុងដំណើរការ…</main>
+<div id="print"></div>
+
+<script>
+/* ===== Firebase (ទុក null = រក្សាទិន្នន័យក្នុង Browser នេះប៉ុណ្ណោះ) =====
+   ដើម្បីប្រើ Cloud៖ ជំនួស null ដោយ config ពី Firebase Console -> Project settings -> Web app */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyD1Pg6eFLnjZ-0CvMF9ZIiEJl9TT7csLUk",
+  authDomain: "e-noun-loan.firebaseapp.com",
+  projectId: "e-noun-loan",
+  storageBucket: "e-noun-loan.firebasestorage.app",
+  messagingSenderId: "85089843201",
+  appId: "1:85089843201:web:dd538afc74894c34872800"
+};
+const ADMIN_EMAIL = 'kkon00644@gmail.com'; /* ត្រូវដូចក្នុង Firestore Rules */
+
+/* ---------- ជំនួយ ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=()=>iso(new Date());
+const dmy=s=>s?String(s).split('-').reverse().join('/').replace(/[<>&"']/g,''):'';
+const rnd=(v,c)=>c==='KHR'?Math.round(v/100)*100:Math.round((v+Number.EPSILON)*100)/100;
+const money=(v,c)=>c==='KHR'?Math.round(v).toLocaleString('en-US')+' ៛':'$'+Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const FREQ={daily:'ប្រចាំថ្ងៃ',monthly:'ប្រចាំខែ'};
+const METHOD={interest:'បង់តែការប្រាក់ (ប្រាក់ដើមបង់ចុងគ្រា)',flat:'ប្រាក់ដើមស្មើគ្នា + ការប្រាក់លើប្រាក់ដើមដំបូង',declining:'ប្រាក់ដើមស្មើគ្នា + ការប្រាក់លើប្រាក់ដើមនៅសល់'};
+const LEGAL_CAP=18;
+
+/* ---------- ការគណនា ---------- */
+function addPeriod(start,i,freq){
+  const [y,m,d]=start.split('-').map(Number);
+  if(freq==='daily') return iso(new Date(y,m-1,d+i));
+  const last=new Date(y,m-1+i+1,0).getDate();
+  return iso(new Date(y,m-1+i,Math.min(d,last)));
+}
+function schedule(l){
+  const n=+l.periods,P=+l.principal,r=periodRate(l)/100,c=l.currency;
+  const part=c==='KHR'?Math.floor(P/n/100)*100:Math.floor(P/n*100)/100;
+  let bal=P; const rows=[];
+  for(let i=1;i<=n;i++){
+    const pr=l.method==='interest'?(i===n?P:0):(i===n?rnd(bal,c):part);
+    const it=isFixed(l)?rnd(+l.fixed,c):rnd((l.method==='declining'?bal:P)*r,c);
+    bal=rnd(bal-pr,c);
+    rows.push({no:i,due:addPeriod(l.start,i,l.freq),principal:pr,interest:it,total:rnd(pr+it,c),balance:bal,paidP:0,paidI:0});
+  }
+  return rows;
+}
+/* បែងចែកប្រាក់ដែលបានបង់៖ ការប្រាក់មុន ប្រាក់ដើមក្រោយ តាមលំដាប់គ្រា */
+function calc(l){
+  const rows=schedule(l),c=l.currency,splits={};
+  const pays=[...(l.payments||[])].sort((a,b)=>a.date.localeCompare(b.date));
+  for(const p of pays.filter(p=>p.type!=='payoff')){
+    let left=+p.amount; const s={principal:0,interest:0};
+    for(const x of rows){
+      const i=Math.min(left,rnd(x.interest-x.paidI,c)); x.paidI=rnd(x.paidI+i,c); left=rnd(left-i,c); s.interest=rnd(s.interest+i,c);
+      const q=Math.min(left,rnd(x.principal-x.paidP,c)); x.paidP=rnd(x.paidP+q,c); left=rnd(left-q,c); s.principal=rnd(s.principal+q,c);
+    }
+    splits[p.id]=s;
+  }
+  const off=pays.find(p=>p.type==='payoff');
+  if(off) splits[off.id]={principal:+off.principal,interest:+off.interest};
+  const sum=f=>rnd(rows.reduce((a,x)=>a+f(x),0),c);
+  const paid=rnd(pays.reduce((a,p)=>a+ +p.amount,0),c);
+  const outP=off?0:sum(x=>x.principal-x.paidP);
+  const remaining=off?0:sum(x=>x.total-x.paidP-x.paidI);
+  const t=today();
+  const overdue=off?0:rnd(rows.filter(x=>x.due<t).reduce((a,x)=>a+x.total-x.paidP-x.paidI,0),c);
+  const dueNow=off?0:rnd(rows.filter(x=>x.due<=t).reduce((a,x)=>a+x.total-x.paidP-x.paidI,0),c);
+  /* បង់ផ្ដាច់ = ប្រាក់ដើមនៅសល់ + ការប្រាក់ដល់កំណត់ + ការប្រាក់គ្រាបច្ចុប្បន្ន */
+  const next=rows.find(x=>x.due>t);
+  const offI=off?0:rnd(rows.filter(x=>x.due<=t||x===next).reduce((a,x)=>a+x.interest-x.paidI,0),c);
+  return {rows,splits,paid,outP,remaining,overdue,dueNow,offI,closed:!!off||remaining<=0,
+    totalInterest:sum(x=>x.interest)};
+}
+const isFixed=l=>l.rateType==='fixed';
+const periodRate=l=>isFixed(l)?+l.fixed/+l.principal*100:l.freq==='daily'&&l.perMonth?+l.rate*12/365:+l.rate;
+const annual=l=>periodRate(l)*(l.freq==='daily'?365:12);
+const perDay=l=>l.freq==='daily'&&!l.perMonth;
+const rateText=l=>isFixed(l)?`ថេរ ${money(+l.fixed,l.currency)} ក្នុងមួយ${l.freq==='daily'?'ថ្ងៃ':'ខែ'}`:`${+(+l.rate).toFixed(4)}% ក្នុងមួយ${perDay(l)?'ថ្ងៃ':'ខែ'}`;
+
+
+/* ---------- Icon និងរូបគំនូរ ---------- */
+const ICONS={
+home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',bell:'M6 9a6 6 0 0112 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4',
+users:'M9 11a4 4 0 100-8 4 4 0 000 8zM2 21c0-4 3-6 7-6s7 2 7 6M17 4a4 4 0 010 7M19 15c2 1 3 3 3 6',
+file:'M6 2h8l5 5v15H6zM14 2v6h5M9 13h7M9 17h7',chart:'M4 20V10M10 20V4M16 20v-7M22 20H2',
+gear:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2',
+money:'M2 6h20v12H2zM12 15a3 3 0 100-6 3 3 0 000 6zM6 10v4M18 10v4',wallet:'M3 6h15v4M3 6v14h18V10H3zM16 15h2',
+clock:'M12 22a10 10 0 100-20 10 10 0 000 20zM12 7v5l4 2',warn:'M12 3L2 21h20zM12 10v5M12 18v.01',
+plus:'M12 5v14M5 12h14',print:'M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6z',down:'M12 3v12M7 11l5 5 5-5M4 21h16',
+camera:'M3 8h4l2-3h6l2 3h4v12H3zM12 17a4 4 0 100-8 4 4 0 000 8z',trash:'M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14',
+check:'M4 12l5 5L20 6',pen:'M4 20l4-1L20 7l-3-3L5 16zM14 7l3 3'};
+const ic=n=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[n]}"/></svg>`;
+const ART=`<svg class="art" viewBox="0 0 260 160" aria-hidden="true"><ellipse cx="130" cy="146" rx="115" ry="9" fill="#00000030"/>
+<g class="float2"><rect x="24" y="96" width="50" height="14" rx="7" fill="#f5a623"/><rect x="24" y="112" width="50" height="14" rx="7" fill="#ffd76a"/><rect x="24" y="128" width="50" height="14" rx="7" fill="#f5a623"/></g>
+<rect x="92" y="34" width="92" height="112" rx="10" fill="#fff"/><path d="M106 56h64M106 72h64M106 88h40" stroke="#b9d8cb" stroke-width="6" stroke-linecap="round"/><path d="M110 122c10-16 14 8 24-4s10 6 22-2" stroke="#0f7a58" stroke-width="3" fill="none"/>
+<g class="float"><circle cx="208" cy="56" r="30" fill="#ffd76a" stroke="#f5a623" stroke-width="5"/><text x="208" y="68" text-anchor="middle" font-size="32" font-weight="700" fill="#0b3d2e">$</text></g>
+<g class="float2"><circle cx="54" cy="46" r="22" fill="#8fe0bf"/><text x="54" y="55" text-anchor="middle" font-size="26" font-weight="700" fill="#0b3d2e">៛</text></g></svg>`;
+const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)*47%360;
+const av=name=>`<span class="av" style="background:hsl(${hue(name)} 55% 42%)">${esc([...String(name||'?')][0])}</span>`;
+const kpi=(i,icon,a,b)=>`<div class="card kpi k${i}" style="animation-delay:${i*70}ms">${ic(icon)}<span>${a}</span><b>${b}</b></div>`;
+
+/* ---------- ទិន្នន័យឧទាហរណ៍ (ឈ្មោះ និងលេខទាំងអស់មិនពិត) ---------- */
+const ago=(days,months=0)=>{const d=new Date();d.setMonth(d.getMonth()-months);d.setDate(d.getDate()-days);return iso(d);};
+function sampleImage(title,name,color){
+  const c=document.createElement('canvas');c.width=640;c.height=400;const x=c.getContext('2d');
+  x.fillStyle='#f4f7f5';x.fillRect(0,0,640,400);x.fillStyle=color;x.fillRect(0,0,640,80);
+  x.fillStyle='#fff';x.font='bold 30px sans-serif';x.fillText(title,28,52);
+  x.fillStyle=color;x.beginPath();x.arc(130,190,50,0,7);x.fill();x.fillRect(60,255,140,80);
+  x.fillStyle='#17241f';x.font='28px sans-serif';x.fillText(name,240,180);x.fillText('DEMO-0000',240,235);
+  x.fillStyle='#c0362c';x.font='bold 40px sans-serif';x.fillText('ឧទាហរណ៍ SAMPLE',240,320);
+  return c.toDataURL('image/jpeg',.8);
+}
+async function seedDemo(){
+  quiet=true;try{
+  const people=[['សុខ ដារ៉ា','ប្រុស','អាជីវករ'],['ចាន់ ស្រីមុំ','ស្រី','លក់បន្លែ'],['គឹម វិបុល','ប្រុស','អ្នករត់តុកតុក'],['លី សុផល','ស្រី','ជាងកាត់ដេរ'],['ហេង រតនា','ប្រុស','បុគ្គលិកក្រុមហ៊ុន'],['ម៉ៅ ចន្ថា','ស្រី','លក់អាហារ']];
+  for(const [i,[name,gender,job]] of people.entries())
+    await store.put('customers',{id:'demo-c'+i,demo:true,name,gender,job,dob:`19${80+i*3}-0${i+1}-15`,idno:'DEMO-000'+(i+1),phone:'000 000 00'+(i+1),address:'អាសយដ្ឋានឧទាហរណ៍ រាជធានីភ្នំពេញ'});
+  /* [អតិថិជន, រូបិយប័ណ្ណ, ប្រាក់ដើម, ប្រភេទ, អត្រា, គ្រា, ថ្ងៃផ្ដើម, របៀប, ចំនួនគ្រាបានបង់, ទ្រព្យធានា] */
+  const plan=[[0,'USD',2000,'monthly',1.5,12,ago(3,6),'flat',6,'ម៉ូតូ ១ គ្រឿង'],
+    [1,'KHR',2000000,'daily',0.049,60,ago(25),'flat',25,''],
+    [2,'USD',800,'daily',0,40,ago(18),'flat',12,'ឡានតុកតុក',0.4],
+    [3,'USD',1500,'monthly',1.5,10,ago(2,4),'declining',2,''],
+    [4,'USD',5000,'monthly',1.2,24,ago(5,5),'interest',5,'ប្លង់ដី (ឧទាហរណ៍)'],
+    [5,'KHR',4000000,'monthly',1.5,4,ago(1,5),'flat',4,'']];
+  const y=new Date().getFullYear();
+  for(const [i,[ci,currency,principal,freq,rate,periods,start,method,paid,collateral,fixed]] of plan.entries()){
+    const l={id:'demo-l'+i,demo:true,no:`L${y}-D${String(i+1).padStart(3,'0')}`,customer:'demo-c'+ci,currency,principal,freq,rate,periods,start,method,collateral,rateType:fixed?'fixed':'percent',fixed:fixed||0,guarantor:'',witness1:'',witness2:'',note:'ទិន្នន័យឧទាហរណ៍',payments:[],signs:{}};
+    schedule(l).slice(0,paid).forEach((r,j)=>l.payments.push({id:`demo-p${i}-${j}`,date:r.due<today()?r.due:today(),amount:r.total,note:''}));
+    await store.put('loans',l);
+  }
+  const f=(n,owner,type,title,color)=>store.put('files',{id:'demo-f'+n,demo:true,owner,type,name:`sample-${n}.jpg`,date:today(),data:sampleImage(title,'សុខ ដារ៉ា',color)});
+  await f(1,'demo-c0','អត្តសញ្ញាណប័ណ្ណ (មុខ)','កាតគំរូ · DEMO CARD','#3b82d6');
+  await f(2,'demo-c0','រូបថតអតិថិជន','រូបថតគំរូ','#13956b');
+  }finally{quiet=false;}
+}
+async function loadDemo(){await seedDemo();await refresh();go('dash');}
+async function clearDemo(){
+  const real=loans.filter(l=>!l.demo&&cust(l.customer).demo);
+  if(real.length)return alert('មានកម្ចីពិតភ្ជាប់នឹងអតិថិជនឧទាហរណ៍ សូមលុបកម្ចីនោះជាមុន។');
+  if(!confirm('លុបទិន្នន័យឧទាហរណ៍ទាំងអស់ (រួមទាំងការបង់ប្រាក់ដែលអ្នកបានសាកល្បងលើវា)?'))return;
+  quiet=true;try{
+  for(const [n,list] of [['loans',loans],['customers',customers]])for(const o of list.filter(x=>x.demo)){
+    for(const f of await store.files(o.id))await store.del('files',f.id);
+    await store.del(n,o.id);
+  }
+  S.noDemo=true;await store.put('settings',S);
+  }finally{quiet=false;}
+  await writeLog('delete',null,null,null,null,'ទិន្នន័យឧទាហរណ៍ទាំងអស់');await refresh();go('dash');
+}
+
+/* ---------- ការជូនដំណឹងមុនថ្ងៃបង់ ---------- */
+const remindDays=()=>Number.isFinite(+S.remind)&&S.remind!==''&&S.remind!=null?+S.remind:3;
+const daysTo=d=>Math.round((new Date(d+'T00:00')-new Date(today()+'T00:00'))/864e5);
+/* មួយកម្ចីមួយជួរ៖ គ្រាមិនទាន់បង់គ្រប់ ដែលដល់ថ្ងៃនេះ ឬជិតដល់ (ប្រាក់យឺតបង្ហាញដាច់ដោយឡែក) */
+function upcoming(){
+  return loans.map(l=>{const k=calc(l);if(k.closed)return null;
+    const x=k.rows.find(r=>r.due>=today()&&rnd(r.total-r.paidP-r.paidI,l.currency)>0);
+    if(!x||daysTo(x.due)>remindDays())return null;
+    return {l,c:cust(l.customer),due:x.due,days:daysTo(x.due),amt:rnd(x.total-x.paidP-x.paidI,l.currency),late:k.overdue};
+  }).filter(Boolean).sort((a,b)=>a.days-b.days);
+}
+const when=n=>n===0?'ថ្ងៃនេះ':n===1?'ថ្ងៃស្អែក':`${n} ថ្ងៃទៀត`;
+function remindCard(){
+  const u=upcoming(),ask='Notification' in window&&Notification.permission==='default';
+  return `<div class="card remind"><h3><span class="${u.length?'ring':''}">${ic('bell')}</span>ជិតដល់ថ្ងៃបង់ (ក្នុង ${remindDays()} ថ្ងៃ) · ${u.length}</h3>
+  ${ask?`<div class="row"><button class="s" onclick="allowNotify()">${ic('bell')}បើកការជូនដំណឹងលើឧបករណ៍</button></div>`:''}
+  ${table(['អតិថិជន','ទូរស័ព្ទ','ថ្ងៃកំណត់','នៅសល់','ត្រូវបង់','ប្រាក់យឺត',''],u.map(r=>`<tr><td>${av(r.c.name)}${esc(r.c.name)}</td><td>${esc(r.c.phone)}</td><td>${dmy(r.due)}</td><td><span class="tag ${r.days?'':'late'}">${when(r.days)}</span></td><td class="n">${money(r.amt,r.l.currency)}</td><td class="n late">${r.late>0?money(r.late,r.l.currency):''}</td><td><button class="s" onclick="copyRemind('${r.l.id}')">ចម្លងសារ</button> <button onclick="go('loan','${r.l.id}')">មើល</button></td></tr>`),label(`សរុប ${u.length} កម្ចី`,4)+td(sumCur(u,r=>r.l.currency,r=>r.amt))+td(sumCur(u,r=>r.l.currency,r=>r.late))+'<td></td>')}</div>`;
+}
+function copyRemind(id){
+  const r=upcoming().find(x=>x.l.id===id);if(!r)return;
+  const text=`ជម្រាបសួរ ${r.c.name}! សូមរំលឹកថា ការបង់ប្រាក់កិច្ចសន្យាលេខ ${r.l.no} ចំនួន ${money(r.amt,r.l.currency)} ដល់ថ្ងៃកំណត់ ${dmy(r.due)} (${when(r.days)})។${r.late>0?' ប្រាក់ដែលនៅជំពាក់ពីមុន '+money(r.late,r.l.currency)+'។':''} សូមអរគុណ!`;
+  const manual=()=>prompt('ចម្លងសារខាងក្រោម',text);
+  navigator.clipboard?navigator.clipboard.writeText(text).then(()=>alert('បានចម្លងសារ។ អាចផ្ញើតាម Telegram ឬ SMS។'),manual):manual();
+}
+/* ជូនដំណឹងមួយដងក្នុងមួយថ្ងៃ ខណៈ Website កំពុងបើក */
+let notified='';
+function notify(){
+  if(!('Notification' in window)||Notification.permission!=='granted'||notified===today())return;
+  const u=upcoming();if(!u.length)return;
+  try{if(localStorage.getItem('notified')===today())return;}catch(e){}
+  try{
+    new Notification(`ជិតដល់ថ្ងៃបង់ប្រាក់៖ ${u.length} កម្ចី`,{body:u.slice(0,4).map(r=>`${r.c.name} · ${money(r.amt,r.l.currency)} · ${when(r.days)}`).join('\n')});
+    notified=today();try{localStorage.setItem('notified',today());}catch(e){}
+  }catch(e){}
+}
+async function allowNotify(){await Notification.requestPermission();render();notify();}
+
+/* ---------- អ្នកប្រើប្រាស់ និងកំណត់ត្រាសកម្មភាព ---------- */
+let me=null,quiet=false,batch=null,revertOf=null;
+const isAdmin=()=>me&&me.role==='admin';
+const COLL={customers:'អតិថិជន',loans:'កម្ចី',files:'ឯកសារ',settings:'ការកំណត់',users:'អ្នកប្រើប្រាស់'};
+const ACT={add:'បន្ថែម',edit:'កែប្រែ',delete:'លុប',login:'ចូលប្រើ',logout:'ចាកចេញ',loginfail:'ចូលមិនបាន'};
+const ss={get:k=>{try{return sessionStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v===null?sessionStorage.removeItem(k):sessionStorage.setItem(k,v)}catch(e){}}};
+const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.fromEntries(Object.keys(x).sort().map(k=>[k,x[k]])):x);
+/* មិនរក្សាពាក្យសម្ងាត់ ឬទិន្នន័យរូបភាពស្ទួនក្នុងកំណត់ត្រា */
+function strip(n,o){if(!o)return null;const c={...o};if(n==='users'){delete c.hash;delete c.salt;}if(n==='files')delete c.data;return c;}
+function labelOf(n,o){
+  if(n==='loans')return `${o.no} · ${cust(o.customer).name||''}`;
+  if(n==='files')return `${o.type} · ${(loans.find(l=>l.id===o.owner)||{}).no||cust(o.owner).name||''}`;
+  return o.name||o.username||'';
+}
+async function writeLog(action,coll,docId,before,after,label){
+  const o=after||before;
+  await store.raw.put('logs',JSON.parse(JSON.stringify({id:uid(),ts:new Date().toISOString(),uid:me?me.id:(store.authUid?store.authUid():''),uname:me?me.name:(label||''),action,coll:coll||'',docId:docId||'',label:label||(o?labelOf(coll,o):''),before:before||null,after:after||null,batch,revertOf})));
+}
+/* រាល់ការ បន្ថែម/កែ/លុប ឆ្លងកាត់ត្រង់នេះ ហើយត្រូវបានកត់ត្រា */
+function tracked(raw){
+  return {...raw,raw,
+    put:async(n,o)=>{
+      if(quiet||!COLL[n])return raw.put(n,o);
+      const old=await raw.get(n,o.id);
+      if(old&&stable(old)===stable(JSON.parse(JSON.stringify(o))))return;
+      await raw.put(n,o);
+      await writeLog(old?'edit':'add',n,o.id,n==='users'?strip(n,old):old,strip(n,o));
+    },
+    del:async(n,id)=>{
+      if(quiet||!COLL[n])return raw.del(n,id);
+      const old=await raw.get(n,id);await raw.del(n,id);
+      if(old)await writeLog('delete',n,id,n==='users'?strip(n,old):old,null);
+    }};
+}
+async function grouped(fn){batch=uid();try{return await fn();}finally{batch=null;}}
+
+const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const hashPass=async(pass,salt)=>hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',iterations:150000,salt:new TextEncoder().encode(salt)},await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']),256));
+const newSalt=()=>hex(crypto.getRandomValues(new Uint8Array(16)));
+const authCard=(title,note,fields,fn,btn)=>`<form class="card" style="max-width:360px;margin:40px auto" onsubmit="${fn}(event)"><h3>${ic('users')}${title}</h3><p class="muted">${note}</p>${fields}<div class="row"><button>${btn}</button></div></form>`;
+const field=(label,name,type='text')=>`<label>${label}<input type="${type}" name="${name}" required ${type==='password'?'minlength="6"':''}></label>`;
+async function localAuth(){
+  const users=await store.all('users');
+  const u=users.find(x=>x.id===ss.get('session')&&x.active);
+  if(u){me=u;return start();}
+  $('#nav').innerHTML='';
+  if(!users.length)return set(authCard('បង្កើតគណនី Admin','ប្រើលើកដំបូង៖ ចងចាំពាក្យសម្ងាត់ឱ្យច្បាស់ ព្រោះមិនអាចស្ដារបានទេ។',field('ឈ្មោះ','name')+field('ឈ្មោះចូលប្រើ','username')+field('ពាក្យសម្ងាត់ (៦ តួឡើង)','pass','password'),'createAdmin','បង្កើត'));
+  set(authCard('ចូលប្រើប្រាស់','',field('ឈ្មោះចូលប្រើ','username')+field('ពាក្យសម្ងាត់','pass','password'),'localLogin','ចូល'));
+}
+async function makeUser(f,role){
+  const salt=newSalt();
+  return {id:uid(),name:f.name.trim(),username:f.username.trim().toLowerCase(),role,active:true,salt,hash:await hashPass(f.pass,salt)};
+}
+async function createAdmin(e){
+  const u=await makeUser(form(e),'admin');me=u;
+  await store.put('users',u);ss.set('session',u.id);await signIn();
+}
+async function localLogin(e){
+  const f=form(e),name=f.username.trim().toLowerCase();
+  const u=(await store.all('users')).find(x=>x.username===name&&x.active);
+  if(!u||await hashPass(f.pass,u.salt)!==u.hash){await writeLog('loginfail',null,null,null,null,name);return alert('ឈ្មោះ ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ');}
+  me=u;ss.set('session',u.id);await signIn();
+}
+async function signIn(){await writeLog('login');view='dash';arg=null;await start();}
+async function logout(){
+  await writeLog('logout');ss.set('session',null);ss.set('logged',null);me=null;
+  if(store.cloud)await firebase.auth().signOut();
+  location.reload();
+}
+async function cloudProfile(u){
+  const admin=(u.email||'').toLowerCase()===ADMIN_EMAIL;
+  let p=await store.raw.get('users',u.uid);
+  if(!p&&admin){p={id:u.uid,name:'Admin',username:u.email,role:'admin',active:true};await store.raw.put('users',p);}
+  if(!p||!p.active)throw new Error('គណនីនេះមិនទាន់ត្រូវបាន Admin បន្ថែម ឬត្រូវបានបិទ');
+  me={...p,role:admin?'admin':'staff'};
+}
+
+/* ---------- ស្ដារទិន្នន័យវិញ (Admin) ---------- */
+let logs=[];
+const same=(n,a,b)=>stable(strip(n,a))===stable(strip(n,b));
+async function revert(id){
+  if(!isAdmin())return;
+  const x=logs.find(l=>l.id===id);
+  const set_=(x.batch?logs.filter(l=>l.batch===x.batch):[x]).filter(l=>COLL[l.coll]&&l.coll!=='users');
+  const order={customers:0,settings:0,loans:1,files:2};
+  set_.sort((a,b)=>order[a.coll]-order[b.coll]);
+  let changed=false;
+  for(const l of set_){const cur=await store.get(l.coll,l.docId);if(l.action==='delete'?cur:!cur||!same(l.coll,cur,l.after))changed=true;}
+  if(!confirm((changed?'⚠ ទិន្នន័យនេះត្រូវបានកែប្រែបន្ថែមក្រោយមក។ ការស្ដារនឹងសរសេរជាន់ការកែថ្មីៗនោះ។\n':'')+`ស្ដារវិញ ${set_.length} ទិន្នន័យ?`))return;
+  for(const l of set_){
+    if(l.action==='add'&&l.coll==='customers'&&loans.some(k=>k.customer===l.docId))return alert('អតិថិជននេះមានកម្ចី។ សូមស្ដារ/លុបកម្ចីជាមុនសិន។');
+    if(l.action!=='add'&&l.coll==='loans'&&!(await store.get('customers',l.before.customer))&&!set_.some(y=>y.docId===l.before.customer))return alert('សូមស្ដារអតិថិជនរបស់កម្ចីនេះជាមុនសិន។');
+  }
+  revertOf=id;
+  try{await grouped(async()=>{
+    for(const l of set_){
+      if(l.action==='add'){
+        if(l.coll!=='files')for(const f of await store.files(l.docId))await store.del('files',f.id);
+        await store.del(l.coll,l.docId);
+      }else{
+        const o={...l.before};
+        if(l.coll==='loans'&&loans.some(k=>k.id!==o.id&&k.no===o.no))o.no+='-R';
+        await store.put(l.coll,o);
+      }
+    }
+  });}finally{revertOf=null;}
+  await refresh();render();alert('បានស្ដារវិញ');
+}
+const HIDE=['id','demo','signs','salt','hash','data','mark'];
+const FIELD={name:'ឈ្មោះ',phone:'ទូរស័ព្ទ',idno:'អត្តសញ្ញាណប័ណ្ណ',address:'អាសយដ្ឋាន',job:'មុខរបរ',gender:'ភេទ',dob:'ថ្ងៃកំណើត',principal:'ប្រាក់ដើម',rate:'អត្រា',periods:'ចំនួនគ្រា',remind:'ជូនដំណឹងមុន (ថ្ងៃ)',role:'តួនាទី',active:'សកម្ម',username:'ឈ្មោះចូលប្រើ'};
+function changes(l){
+  if(l.action!=='edit'||!l.before||!l.after)return '';
+  const out=[];
+  for(const k of new Set([...Object.keys(l.before),...Object.keys(l.after)])){
+    if(HIDE.includes(k)||stable(l.before[k])===stable(l.after[k]))continue;
+    if(k==='payments'){
+      const a=l.before[k]||[],b=l.after[k]||[],m=p=>money(p.amount,l.after.currency);
+      b.filter(p=>!a.some(q=>q.id===p.id)).forEach(p=>out.push(`ទទួលប្រាក់ ${m(p)}`));
+      a.filter(p=>!b.some(q=>q.id===p.id)).forEach(p=>out.push(`លុបការបង់ ${m(p)}`));
+    }else out.push(`${FIELD[k]||k}: ${esc(l.before[k]??'—')} → ${esc(l.after[k]??'—')}`);
+  }
+  return out.join('<br>')||(l.coll==='files'?'ប្ដូរឯកសារ':'');
+}
+const stamp=ts=>{const d=new Date(ts);return `${dmy(iso(d))} ${d.toTimeString().slice(0,8)}`;};
+let logFilter={user:'',action:'',day:''};
+function logTable(){
+  const f=logFilter,list=logs.filter(l=>(!f.user||l.uname===f.user)&&(!f.action||l.action===f.action)&&(!f.day||iso(new Date(l.ts))===f.day));
+  const done=new Set(logs.map(l=>l.revertOf).filter(Boolean)),seen=new Set();
+  const rows=list.slice(0,300).map(l=>{
+    const can=['add','edit','delete'].includes(l.action)&&l.coll!=='users';
+    const first=!l.batch||!seen.has(l.batch);if(l.batch)seen.add(l.batch);
+    const undone=logs.some(y=>done.has(y.id)&&(y.id===l.id||(l.batch&&y.batch===l.batch)));
+    return `<tr><td>${stamp(l.ts)}</td><td>${av(l.uname)}${esc(l.uname)}</td><td><span class="tag ${l.action==='delete'||l.action==='loginfail'?'late':''}">${ACT[l.action]||esc(l.action)}</span>${l.revertOf?' <span class="tag done">ស្ដារ</span>':''}</td><td>${COLL[l.coll]||''} ${esc(l.label===l.uname&&!l.coll?'':l.label)}</td><td style="white-space:normal;min-width:180px">${changes(l)}</td><td>${undone?'<span class="muted">បានស្ដាររួច</span>':can&&first?`<button class="s" onclick="revert('${l.id}')">↩ ស្ដារវិញ</button>`:''}</td></tr>`;});
+  return table(['ថ្ងៃ-ម៉ោង','អ្នកប្រើ','សកម្មភាព','ទិន្នន័យ','អ្វីដែលបានប្ដូរ',''],rows,label(`សរុប ${list.length} កំណត់ត្រា${list.length>300?' (បង្ហាញ ៣០០ ថ្មីបំផុត)':''}`,6));
+}
+function filterLogs(el){logFilter[el.name]=el.value;$('#logs').innerHTML=logTable();}
+
+/* ---------- ការរក្សាទុក ---------- */
+let store, mem={customers:{},loans:{},files:{},settings:{},users:{},logs:{}};
+async function localStore(){
+  let db=null;
+  try{ db=await new Promise((ok,no)=>{const q=indexedDB.open('loanapp',2);
+    q.onupgradeneeded=()=>['customers','loans','files','settings','users','logs'].filter(n=>!q.result.objectStoreNames.contains(n)).forEach(n=>q.result.createObjectStore(n,{keyPath:'id'}));
+    let blocked=false;q.onblocked=()=>{blocked=true;alert('សូមបិទ Tab ចាស់ៗ របស់ Website នេះ ដើម្បីបន្ត');};
+    q.onsuccess=()=>{q.result.onversionchange=()=>q.result.close();ok(q.result);};q.onerror=()=>no(q.error);setTimeout(()=>blocked||no('timeout'),3000);});}catch(e){}
+  const run=(n,mode,fn)=>new Promise((ok,no)=>{const tx=db.transaction(n,mode),q=fn(tx.objectStore(n));tx.oncomplete=()=>ok(q.result);tx.onerror=tx.onabort=()=>no(tx.error);});
+  return {
+    persistent:!!db,
+    all:async n=>db?run(n,'readonly',s=>s.getAll()):Object.values(mem[n]),
+    get:async(n,id)=>db?run(n,'readonly',s=>s.get(id)):mem[n][id],
+    put:async(n,o)=>db?run(n,'readwrite',s=>s.put(o)):(mem[n][o.id]=o),
+    del:async(n,id)=>db?run(n,'readwrite',s=>s.delete(id)):delete mem[n][id],
+    files:async owner=>(await (db?run('files','readonly',s=>s.getAll()):Object.values(mem.files))).filter(f=>f.owner===owner)
+  };
+}
+const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=no;document.head.appendChild(s);});
+async function cloudStore(){
+  const v='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+  for(const m of ['app','auth','firestore']) await load(v+m+'-compat.js');
+  firebase.initializeApp(FIREBASE_CONFIG);
+  const db=firebase.firestore(),list=q=>q.get().then(s=>s.docs.map(d=>d.data()));
+  return {persistent:true,cloud:true,
+    all:n=>list(db.collection(n)),
+    get:(n,id)=>db.collection(n).doc(id).get().then(d=>d.data()),
+    put:(n,o)=>db.collection(n).doc(o.id).set(JSON.parse(JSON.stringify(o))),
+    del:(n,id)=>db.collection(n).doc(id).delete(),
+    files:owner=>list(db.collection('files').where('owner','==',owner))};
+}
+
+/* ---------- ស្ថានភាព ---------- */
+let customers=[],loans=[],S={id:'main',name:'',idno:'',phone:'',address:''},view='dash',arg=null;
+const cust=id=>customers.find(c=>c.id===id)||{};
+async function refresh(){
+  customers=await store.all('customers'); loans=await store.all('loans');
+  S=(await store.all('settings'))[0]||S;
+  customers.sort((a,b)=>a.name.localeCompare(b.name)); loans.sort((a,b)=>b.no.localeCompare(a.no));
+}
+const NAV=[['dash','ផ្ទាំងគ្រប់គ្រង','home'],['today','ត្រូវប្រមូល','bell'],['customers','អតិថិជន','users'],['loans','កិច្ចសន្យាកម្ចី','file'],['reports','របាយការណ៍','chart'],['activity','ប្រវត្តិសកម្មភាព','clock'],['users','អ្នកប្រើប្រាស់','users'],['settings','ការកំណត់','gear']];
+const ADMIN_ONLY=['activity','users','settings'];
+function go(v,a=null){view=v;arg=a;render();scrollTo(0,0);}
+function render(){
+  if(!me)return;
+  if(ADMIN_ONLY.includes(view)&&!isAdmin())view='dash';
+  $('#nav').innerHTML=NAV.filter(([k])=>isAdmin()||!ADMIN_ONLY.includes(k)).map(([k,t,i])=>`<button class="${view===k?'on':''}" onclick="go('${k}')">${ic(i)}${t}${k==='today'&&upcoming().length?`<span class="badge">${upcoming().length}</span>`:''}</button>`).join('')+`<button onclick="logout()">${ic('down')}ចាកចេញ (${esc(me.name)})</button>`;
+  $('#app').innerHTML='';
+  VIEWS[view]();
+  if(loans.some(l=>l.demo)||customers.some(c=>c.demo))$('#app').insertAdjacentHTML('afterbegin',`<div class="demo"><span>${ic('warn')} កំពុងបង្ហាញ <b>ទិន្នន័យឧទាហរណ៍</b> (ឈ្មោះ និងលេខមិនពិត)។ លុបវាចេញមុនប្រើប្រាស់ពិត។</span>${isAdmin()?`<button class="d" onclick="clearDemo()">${ic('trash')}លុបទិន្នន័យឧទាហរណ៍</button>`:''}</div>`);
+}
+const set=h=>$('#app').innerHTML=h;
+const table=(head,rows,foot='')=>`<div class="tw"><table><tr>${head.map(h=>`<th>${h}</th>`).join('')}</tr>${rows.join('')||`<tr><td colspan="${head.length}" class="muted">មិនទាន់មានទិន្នន័យ</td></tr>`}${rows.length&&foot?`<tr class="sum">${foot}</tr>`:''}</table></div>`;
+const byCur=(list,f)=>['USD','KHR'].map(c=>money(list.filter(l=>l.currency===c).reduce((a,l)=>a+f(l),0),c)).join('<br>');
+function sumCur(list,cur,val){return ['USD','KHR'].filter(c=>list.some(x=>cur(x)===c)).map(c=>money(list.filter(x=>cur(x)===c).reduce((a,x)=>a+val(x),0),c)).join('<br>');}
+const td=(v,n=true)=>`<td${n?' class="n"':''}>${v}</td>`;
+const label=(t,span)=>`<td colspan="${span}">${t}</td>`;
+const loanFoot=list=>label(`សរុប ${list.length} កម្ចី`,3)+td(sumCur(list,l=>l.currency,l=>+l.principal))+td(sumCur(list,l=>l.currency,l=>calc(l).remaining))+'<td></td>';
+const loanTable=list=>table(LH,loanRows(list),loanFoot(list));
+function status(l,k){return k.closed?'<span class="tag done">បានបង់ផ្ដាច់</span>':k.overdue>0?'<span class="tag late">យឺតយ៉ាវ</span>':'<span class="tag">កំពុងដំណើរការ</span>';}
+const loanRows=list=>list.map(l=>{const k=calc(l);return `<tr data-id="${l.id}"><td><button class="s" onclick="go('loan','${l.id}')">${esc(l.no)}</button></td><td>${av(cust(l.customer).name)}${esc(cust(l.customer).name)}</td><td>${FREQ[l.freq]}</td><td class="n">${money(l.principal,l.currency)}</td><td class="n">${money(k.remaining,l.currency)}</td><td>${status(l,k)}</td></tr>`});
+const LH=['លេខ','អតិថិជន','ប្រភេទ','ប្រាក់ដើម','នៅត្រូវបង់','ស្ថានភាព'];
+
+/* ---------- ទំព័រ ---------- */
+const VIEWS={
+async activity(){
+  if(!isAdmin())return go('dash');
+  set('<div class="card">កំពុងផ្ទុក…</div>');
+  logs=(await store.all('logs')).sort((a,b)=>b.ts.localeCompare(a.ts));
+  if(view!=='activity')return;
+  const opt=(v,t,k)=>`<option value="${esc(v)}" ${logFilter[k]===v?'selected':''}>${esc(t)}</option>`;
+  set(`<h2>${ic('clock')}ប្រវត្តិសកម្មភាព</h2><div class="row"><div><label>អ្នកប្រើ<select name="user" onchange="filterLogs(this)"><option value="">ទាំងអស់</option>${[...new Set(logs.map(l=>l.uname))].map(n=>opt(n,n,'user')).join('')}</select></label></div><div><label>សកម្មភាព<select name="action" onchange="filterLogs(this)"><option value="">ទាំងអស់</option>${Object.entries(ACT).map(([k,v])=>opt(k,v,'action')).join('')}</select></label></div><div><label>ថ្ងៃ<input type="date" name="day" value="${logFilter.day}" onchange="filterLogs(this)"></label></div></div><div class="card" id="logs">${logTable()}</div>`);
+},
+async users(){
+  if(!isAdmin())return go('dash');
+  const users=await store.all('users'),all=await store.all('logs');
+  if(view!=='users')return;
+  const last=u=>{const t=all.filter(l=>l.uid===u.id&&l.action==='login').map(l=>l.ts).sort().pop();return t?stamp(t):'—';};
+  set(`<h2>${ic('users')}អ្នកប្រើប្រាស់</h2><form class="card" onsubmit="addUser(event)"><h3>${ic('plus')}បន្ថែម Staff</h3><div class="grid">${field('ឈ្មោះ','name')}${store.cloud?field('User UID (ពី Firebase Authentication)','uidv')+field('Email','username'):field('ឈ្មោះចូលប្រើ','username')+field('ពាក្យសម្ងាត់ (៦ តួឡើង)','pass','password')}</div><div class="row"><button>បន្ថែម</button></div></form>
+  <div class="card">${table(['ឈ្មោះ','ចូលប្រើដោយ','តួនាទី','ចូលចុងក្រោយ','ស្ថានភាព',''],users.map(u=>`<tr><td>${av(u.name)}${esc(u.name)}</td><td>${esc(u.username)}</td><td>${u.role==='admin'?'Admin':'Staff'}</td><td>${last(u)}</td><td><span class="tag ${u.active?'':'late'}">${u.active?'សកម្ម':'បានបិទ'}</span></td><td>${u.role==='admin'?'':`<button class="${u.active?'d':'s'}" onclick="toggleUser('${u.id}')">${u.active?'បិទ':'បើក'}</button> `}${store.cloud?'':`<button class="s" onclick="resetPass('${u.id}')">ប្ដូរពាក្យសម្ងាត់</button>`}</td></tr>`),label(`សរុប ${users.length} នាក់`,6))}</div>`);
+},
+dash(){
+  const k=loans.map(l=>[l,calc(l)]),act=k.filter(([,x])=>!x.closed),late=act.filter(([,x])=>x.overdue>0).length;
+  const months=[...Array(6)].map((_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-5+i);return iso(d).slice(0,7);});
+  const got=months.map(m=>rnd(loans.filter(l=>l.currency==='USD').flatMap(l=>l.payments||[]).filter(p=>p.date.startsWith(m)).reduce((a,p)=>a+ +p.amount,0),'USD'));
+  const max=Math.max(1,...got),n=loans.length||1;
+  const meter=(t,v,color)=>`<div>${t} <b style="float:right">${v}</b></div><div class="meter"><i style="width:${v/n*100}%;background:${color}"></i></div>`;
+  set(`<div class="card hero"><div><h2>សូមស្វាគមន៍!</h2><p>${dmy(today())} · តាមដានកម្ចី ការប្រាក់ និងការប្រមូលប្រាក់ក្នុងកន្លែងតែមួយ</p><div class="row"><button onclick="go('loanNew')">${ic('plus')}កម្ចីថ្មី</button><button class="s" onclick="go('custForm')">${ic('users')}អតិថិជនថ្មី</button></div></div>${ART}</div>
+  <div class="grid kpis">${kpi(0,'file','កម្ចីកំពុងដំណើរការ',act.length)}${kpi(1,'wallet','ប្រាក់ដើមនៅក្រៅ',byCur(loans,l=>calc(l).outP))}${kpi(2,'clock','ត្រូវប្រមូលដល់ថ្ងៃនេះ',byCur(loans,l=>calc(l).dueNow))}${kpi(3,'warn','ប្រាក់យឺតយ៉ាវ',byCur(loans,l=>calc(l).overdue))}</div>
+  ${remindCard()}
+  <div class="cols"><div class="card"><h3>${ic('chart')}ប្រាក់ប្រមូលបាន ៦ ខែចុងក្រោយ (ដុល្លារ)</h3><div class="bars">${got.map((v,i)=>`<div class="bar">${v?money(v,'USD').replace(/\.\d\d$/,''):''}<i style="height:${v/max*78}%;animation-delay:${i*90}ms"></i>${months[i].slice(5)}/${months[i].slice(2,4)}</div>`).join('')}</div></div>
+  <div class="card"><h3>${ic('check')}ស្ថានភាពកម្ចី</h3>${meter('ទាន់ពេល',act.length-late,'#13956b')}${meter('យឺតយ៉ាវ',late,'#e4604f')}${meter('បានបង់ផ្ដាច់',loans.length-act.length,'#8b97a8')}</div></div>
+  <div class="card"><h3>${ic('file')}កម្ចីថ្មីៗ</h3>${loanTable(loans.slice(0,8))}</div>`);
+},
+today(){
+  /* បង្ហាញកម្ចីកំពុងដំណើរការទាំងអស់ តម្រៀបតាមថ្ងៃកំណត់បន្ទាប់ */
+  const act=loans.map(l=>{const k=calc(l),x=k.rows.find(r=>r.due>=today()&&rnd(r.total-r.paidP-r.paidI,l.currency)>0);
+    return {l,k,x,next:x?x.due:'',amt:x?rnd(x.total-x.paidP-x.paidI,l.currency):0};}).filter(r=>!r.k.closed).sort((a,b)=>a.next.localeCompare(b.next));
+  set(`<h2>${ic('bell')}ត្រូវប្រមូលថ្ងៃនេះ (${dmy(today())})</h2>`+remindCard()+['daily','monthly'].map(f=>{const g=act.filter(r=>r.l.freq===f);
+    return `<div class="card"><h3>ការបង់${FREQ[f]}</h3>${table(['លេខ','អតិថិជន','ទូរស័ព្ទ','ថ្ងៃបង់បន្ទាប់','ចំនួនគ្រាបន្ទាប់','ត្រូវបង់ដល់ថ្ងៃនេះ','ក្នុងនោះយឺត',''],
+      g.map(({l,k,next,amt})=>`<tr><td>${esc(l.no)}</td><td>${av(cust(l.customer).name)}${esc(cust(l.customer).name)}</td><td>${esc(cust(l.customer).phone)}</td><td>${next?dmy(next):'<span class="late">ផុតកំណត់</span>'}</td><td class="n">${money(amt,l.currency)}</td><td class="n">${money(k.dueNow,l.currency)}</td><td class="n late">${money(k.overdue,l.currency)}</td><td><button onclick="go('loan','${l.id}')">ទទួលប្រាក់</button></td></tr>`),
+      label(`សរុប ${g.length} កម្ចី`,4)+td(sumCur(g,r=>r.l.currency,r=>r.amt))+td(sumCur(g,r=>r.l.currency,r=>r.k.dueNow))+td(sumCur(g,r=>r.l.currency,r=>r.k.overdue))+'<td></td>')}</div>`;}).join(''));
+},
+customers(){
+  set(`<h2>${ic('users')}អតិថិជន</h2><div class="row"><button onclick="go('custForm')">${ic('plus')}អតិថិជនថ្មី</button><div style="flex:1"><input placeholder="ស្វែងរកឈ្មោះ ទូរស័ព្ទ លេខអត្តសញ្ញាណប័ណ្ណ" oninput="filterRows(this.value)"></div></div>
+  <div class="card" id="list">${table(['ឈ្មោះ','ទូរស័ព្ទ','អត្តសញ្ញាណប័ណ្ណ','អាសយដ្ឋាន',''],customers.map(c=>`<tr><td>${av(c.name)}${esc(c.name)}</td><td>${esc(c.phone)}</td><td>${esc(c.idno)}</td><td>${esc(c.address)}</td><td><button class="s" onclick="go('custForm','${c.id}')">មើល / ឯកសារ</button></td></tr>`),label(`សរុប ${customers.length} នាក់`,5))}</div>`);
+},
+custForm(){
+  const c=arg?cust(arg):{};
+  set(`<h2>${arg?'ព័ត៌មានអតិថិជន':'អតិថិជនថ្មី'}</h2><form class="card" onsubmit="saveCust(event)"><div class="grid">
+  <label>ឈ្មោះពេញ *<input name="name" required value="${esc(c.name)}"></label>
+  <label>ភេទ<select name="gender"><option ${c.gender==='ប្រុស'?'selected':''}>ប្រុស</option><option ${c.gender==='ស្រី'?'selected':''}>ស្រី</option></select></label>
+  <label>ថ្ងៃខែឆ្នាំកំណើត<input type="date" name="dob" value="${esc(c.dob)}"></label>
+  <label>លេខអត្តសញ្ញាណប័ណ្ណ *<input name="idno" required value="${esc(c.idno)}"></label>
+  <label>ទូរស័ព្ទ *<input name="phone" required value="${esc(c.phone)}"></label>
+  <label>មុខរបរ<input name="job" value="${esc(c.job)}"></label>
+  </div><label>អាសយដ្ឋាន<input name="address" value="${esc(c.address)}"></label>
+  <div class="row"><button>រក្សាទុក</button>${arg?`<button type="button" class="s" onclick="go('loanNew','${c.id}')">${ic('plus')}កម្ចីថ្មី</button><button type="button" class="d" onclick="delCust('${c.id}')">លុប</button>`:''}</div></form>
+  ${arg?docsCard(c.id,['រូបថតអតិថិជន','អត្តសញ្ញាណប័ណ្ណ (មុខ)','អត្តសញ្ញាណប័ណ្ណ (ក្រោយ)','សៀវភៅគ្រួសារ/ស្នាក់នៅ','ប្លង់/ឯកសារទ្រព្យ','ឯកសារផ្សេងៗ']):'<p class="muted">រក្សាទុកជាមុនសិន ទើបអាចថតរូប និងភ្ជាប់ឯកសារបាន។</p>'}`);
+  if(arg) showFiles(c.id);
+},
+loans(){
+  set(`<h2>${ic('file')}កិច្ចសន្យាកម្ចី</h2><div class="row"><button onclick="go('loanNew')">${ic('plus')}កម្ចីថ្មី</button><div style="flex:1"><input placeholder="ស្វែងរក" oninput="filterRows(this.value)"></div></div><div class="card" id="list">${loanTable(loans)}</div>`);
+},
+loanNew(){
+  if(!customers.length){set('<div class="card">សូមបញ្ចូលអតិថិជនជាមុនសិន។ <button onclick="go(\'custForm\')">+ អតិថិជនថ្មី</button></div>');return;}
+  set(`<h2>កម្ចីថ្មី</h2><form class="card" id="lf" onsubmit="saveLoan(event)" oninput="preview()"><div class="grid">
+  <label>អតិថិជន<select name="customer">${customers.map(c=>`<option value="${c.id}" ${c.id===arg?'selected':''}>${esc(c.name)} - ${esc(c.phone)}</option>`).join('')}</select></label>
+  <label>រូបិយប័ណ្ណ<select name="currency"><option value="USD">ដុល្លារ</option><option value="KHR">រៀល</option></select></label>
+  <label>ប្រាក់ដើម<input type="number" name="principal" min="1" step="0.01" required></label>
+  <label>ការបង់<select name="freq" onchange="switchFreq(this.form)"><option value="monthly">ប្រចាំខែ</option><option value="daily">ប្រចាំថ្ងៃ</option></select></label>
+  <label>ប្រភេទការប្រាក់<select name="rateType" onchange="switchType(this.form)"><option value="percent">ភាគរយ (%)</option><option value="fixed">ការប្រាក់ថេរ (ចំនួនទឹកប្រាក់)</option></select></label>
+  <label id="fixedBox" style="display:none"><span id="fixedLabel">ការប្រាក់ថេរក្នុងមួយខែ</span><input type="number" name="fixed" min="0" step="0.01" required disabled></label>
+  <label id="rateBox"><span id="rateLabel">អត្រាការប្រាក់ % ក្នុងមួយខែ</span><input type="number" name="rate" min="0" step="0.0001" value="1.5" required></label>
+  <label><span id="nLabel">ចំនួនខែ</span><input type="number" name="periods" min="1" max="1000" step="1" value="12" required></label>
+  <label>ថ្ងៃផ្ដល់ប្រាក់<input type="date" name="start" value="${today()}" required></label>
+  <label>របៀបបង់<select name="method">${Object.entries(METHOD).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</select></label>
+  </div>
+  <label>ទ្រព្យធានា<input name="collateral"></label>
+  <div class="grid"><label>អ្នកធានា (ឈ្មោះ)<input name="guarantor"></label><label>សាក្សីទី១<input name="witness1"></label><label>សាក្សីទី២<input name="witness2"></label></div>
+  <label>លក្ខខណ្ឌបន្ថែម<textarea name="note" rows="2"></textarea></label>
+  <div id="pv"></div><button>បង្កើតកិច្ចសន្យា</button></form>`);
+  preview();
+},
+loan(){
+  const l=loans.find(x=>x.id===arg),k=calc(l),c=cust(l.customer),m=v=>money(v,l.currency),t=today();
+  set(`<h2>${esc(l.no)} — ${esc(c.name)} ${status(l,k)}</h2>
+  <div class="grid">${[['ប្រាក់ដើម',m(l.principal)],['ការប្រាក់',isFixed(l)?`${m(l.fixed)} / ${l.freq==='daily'?'ថ្ងៃ':'ខែ'}`:`${+(+l.rate).toFixed(4)}% / ${perDay(l)?'ថ្ងៃ':'ខែ'}`],['បានបង់',m(k.paid)],['នៅត្រូវបង់',m(k.remaining)],['ត្រូវបង់ដល់ថ្ងៃនេះ',m(k.dueNow)]].map(([a,b],i)=>kpi(i,['wallet','chart','check','money','clock'][i],a,b)).join('')}</div>
+  <div class="row"><button onclick="printContract('${l.id}')">${ic('print')}បោះពុម្ពកិច្ចសន្យា</button><button onclick="printSchedule('${l.id}')">${ic('print')}បោះពុម្ពតារាង</button><button class="s" onclick="wordContract('${l.id}')">${ic('down')}ទាញយកកិច្ចសន្យា (Word)</button><button class="s" onclick="go('custForm','${c.id}')">ឯកសារអតិថិជន</button>${(l.payments||[]).length?'':`<button class="d" onclick="delLoan('${l.id}')">លុបកម្ចី</button>`}</div>
+  ${k.closed?'':`<form class="card" onsubmit="pay(event,'${l.id}')"><h3>${ic('money')}ទទួលការបង់ប្រាក់</h3><div class="row"><div><label>ថ្ងៃបង់<input type="date" name="date" value="${t}" required></label></div><div><label>ចំនួនទឹកប្រាក់<input type="number" name="amount" step="0.01" min="0.01" max="${k.remaining}" value="${k.dueNow||''}" required></label></div><div style="flex:1"><label>ចំណាំ<input name="note"></label></div><button>កត់ត្រា</button><button type="button" class="s" onclick="payoff('${l.id}')">បង់ផ្ដាច់ ${m(rnd(k.outP+k.offI,l.currency))}</button></div></form>`}
+  <div class="card"><h3>${ic('file')}តារាងបង់ប្រាក់</h3>${scheduleTable(l,k)}</div>
+  <div class="card"><h3>ប្រវត្តិបង់ប្រាក់</h3>${table(['ថ្ងៃ','ទឹកប្រាក់','ប្រាក់ដើម','ការប្រាក់','ចំណាំ',''],(l.payments||[]).map(p=>`<tr><td>${dmy(p.date)}</td><td class="n">${m(p.amount)}</td><td class="n">${m(k.splits[p.id].principal)}</td><td class="n">${m(k.splits[p.id].interest)}</td><td>${p.type==='payoff'?'បង់ផ្ដាច់ ':''}${esc(p.note)}</td><td><button class="s" onclick="receipt('${l.id}','${p.id}')">បង្កាន់ដៃ</button> <button class="d" onclick="delPay('${l.id}','${p.id}')">លុប</button></td></tr>`),label(`សរុប ${(l.payments||[]).length} ដង`,1)+td(m(k.paid))+['principal','interest'].map(f=>td(m(Object.values(k.splits).reduce((a,x)=>a+x[f],0)))).join('')+'<td></td><td></td>')}</div>
+  <div class="card"><h3>${ic('pen')}ហត្ថលេខា / ស្នាមមេដៃ</h3><p class="muted">ស្នាមមេដៃពិត៖ ផ្ដិតលើក្រដាសដោយទឹកថ្នាំ រួចថតរូប Upload។ អេក្រង់ទូរស័ព្ទមិនអាចស្កេនស្នាមក្រយៅដៃបានទេ។</p>
+  <div class="row"><div><label>របស់អ្នកណា<select id="who" onchange="clearPad()"><option value="borrower">អ្នកខ្ចី</option><option value="lender">អ្នកឱ្យខ្ចី</option><option value="guarantor">អ្នកធានា</option><option value="witness1">សាក្សីទី១</option><option value="witness2">សាក្សីទី២</option></select></label></div>
+  <div><label>ថតស្នាមមេដៃ<input type="file" accept="image/*" capture="environment" onchange="thumbUpload(this,'${l.id}')"></label></div></div>
+  <label>ឬ ចុះហត្ថលេខាលើអេក្រង់</label><canvas id="pad" width="500" height="160"></canvas>
+  <div class="row"><button onclick="saveSign('${l.id}')">រក្សាទុកហត្ថលេខា</button><button class="s" onclick="clearPad()">សម្អាត</button></div></div>
+  ${docsCard(l.id,['កិច្ចសន្យាដែលបានផ្ដិតមេដៃ (ស្កេន)','ប្លង់/ឯកសារទ្រព្យធានា','បង្កាន់ដៃ','ឯកសារផ្សេងៗ'])}`);
+  initPad(); showFiles(l.id);
+},
+reports(){
+  const d=new Date();
+  arg=arg||{from:iso(new Date(d.getFullYear(),d.getMonth(),1)),to:today(),freq:''};
+  const r=report(arg);
+  set(`<h2>${ic('chart')}របាយការណ៍</h2><form class="row" onsubmit="event.preventDefault();go('reports',{from:this.from.value,to:this.to.value,freq:this.freq.value})"><div><label>ពីថ្ងៃ<input type="date" name="from" value="${arg.from}"></label></div><div><label>ដល់ថ្ងៃ<input type="date" name="to" value="${arg.to}"></label></div><div><label>ប្រភេទ<select name="freq"><option value="">ទាំងអស់</option><option value="daily" ${arg.freq==='daily'?'selected':''}>ប្រចាំថ្ងៃ</option><option value="monthly" ${arg.freq==='monthly'?'selected':''}>ប្រចាំខែ</option></select></label></div><button>បង្ហាញ</button><button type="button" class="s" onclick="printReport()">${ic('print')}បោះពុម្ព</button><button type="button" class="s" onclick="csv()">${ic('down')}Excel (CSV)</button></form><div id="rep">${r.html}</div>`);
+},
+settings(){
+  set(`<h2>${ic('gear')}ការកំណត់</h2><form class="card" onsubmit="saveSettings(event)"><h3>ព័ត៌មានអ្នកឱ្យខ្ចី (ចេញលើកិច្ចសន្យា)</h3><div class="grid"><label>ឈ្មោះ<input name="name" value="${esc(S.name)}"></label><label>លេខអត្តសញ្ញាណប័ណ្ណ<input name="idno" value="${esc(S.idno)}"></label><label>ទូរស័ព្ទ<input name="phone" value="${esc(S.phone)}"></label><label>អាសយដ្ឋាន<input name="address" value="${esc(S.address)}"></label><label>ជូនដំណឹងមុនថ្ងៃបង់ (ថ្ងៃ)<input type="number" name="remind" min="0" max="30" step="1" value="${remindDays()}"></label></div><div class="row"><button>រក្សាទុក</button></div></form>
+  <div class="card"><h3>ទិន្នន័យឧទាហរណ៍</h3><button class="s" onclick="loadDemo()">បញ្ចូលទិន្នន័យឧទាហរណ៍</button></div>
+  <div class="card"><h3>Backup ទិន្នន័យ</h3><p class="muted">ឯកសារ Backup មានអត្តសញ្ញាណប័ណ្ណ និងរូបថតអតិថិជន សូមរក្សាទុកកន្លែងសុវត្ថិភាព។</p><div class="row"><button onclick="backup()">ទាញយក Backup</button><label>ស្ដារពី Backup<input type="file" accept=".json" onchange="restore(this)"></label></div></div>`);
+}
+};
+
+/* ---------- សកម្មភាព ---------- */
+function filterRows(q){q=q.toLowerCase();const rows=[...document.querySelectorAll('#list tr')].slice(1).filter(r=>!r.classList.contains('sum'));
+  rows.forEach(r=>r.hidden=!r.textContent.toLowerCase().includes(q));
+  const foot=$('#list tr.sum'),shown=rows.filter(r=>!r.hidden);if(!foot)return;
+  foot.innerHTML=view==='loans'?loanFoot(shown.map(r=>loans.find(l=>l.id===r.dataset.id))):label(`សរុប ${shown.length} នាក់`,5);}
+const form=e=>{e.preventDefault();return Object.fromEntries(new FormData(e.target));};
+async function save(n,o){try{await store.put(n,o);await refresh();return true;}catch(e){alert('រក្សាទុកមិនបាន៖ '+(e&&e.message||e));return false;}}
+async function saveCust(e){const o={...(arg?cust(arg):{id:uid()}),...form(e)};if(await save('customers',o))go('custForm',o.id);}
+async function delCust(id){
+  if(loans.some(l=>l.customer===id))return alert('អតិថិជននេះមានកម្ចី មិនអាចលុបបានទេ។');
+  if(!confirm('លុបអតិថិជននេះ និងឯកសារ?'))return;
+  await grouped(async()=>{for(const f of await store.files(id))await store.del('files',f.id);
+  await store.del('customers',id);});await refresh();go('customers');
+}
+function switchFreq(f){
+  const day=f.freq.value==='daily';
+  $('#rateLabel').textContent='អត្រាការប្រាក់ % ក្នុងមួយ'+(day?'ថ្ងៃ':'ខែ');
+  $('#nLabel').textContent=day?'ចំនួនថ្ងៃ':'ចំនួនខែ';
+  f.rate.value=day?0.049:1.5;f.fixed.value='';
+  $('#fixedLabel').textContent='ការប្រាក់ថេរក្នុងមួយ'+(day?'ថ្ងៃ':'ខែ');f.periods.value=day?30:12;
+  preview();
+}
+function switchType(f){
+  const fx=f.rateType.value==='fixed';
+  $('#fixedBox').style.display=fx?'':'none';$('#rateBox').style.display=fx?'none':'';
+  f.fixed.disabled=!fx;f.rate.disabled=fx;
+  /* ការប្រាក់ថេរមិនអាចគិតលើប្រាក់ដើមនៅសល់បានទេ */
+  const d=f.method.querySelector('[value=declining]');d.disabled=d.hidden=fx;
+  if(fx&&f.method.value==='declining')f.method.value='flat';
+  preview();
+}
+function preview(){
+  const l={...Object.fromEntries(new FormData($('#lf')))};
+  if(!(+l.principal>0&&+l.periods>=1&&+l.periods<=1000&&l.start&&(isFixed(l)?l.fixed!=='':l.rate!=='')))return $('#pv').innerHTML='';
+  const k=calc(l),a=annual(l),m=v=>money(v,l.currency);
+  $('#pv').innerHTML=`<p>គ្រាទី១៖ <b>${m(k.rows[0].total)}</b> · ការប្រាក់សរុប៖ <b>${m(k.totalInterest)}</b> · ស្មើ <b>${a.toFixed(2)}%</b> ក្នុងមួយឆ្នាំ</p>${a>LEGAL_CAP?`<p class="late">⚠ លើសពីពិដានការប្រាក់ ${LEGAL_CAP}% ក្នុងមួយឆ្នាំ។ កិច្ចសន្យាអាចមិនមានសុពលភាពចំពោះផ្នែកដែលលើស។</p>`:''}`;
+}
+async function saveLoan(e){
+  const f=form(e),y=new Date().getFullYear();
+  const n=Math.max(0,...loans.filter(l=>l.no.startsWith('L'+y)).map(l=>+l.no.split('-')[1]))+1;
+  if(annual(f)>LEGAL_CAP&&!confirm(`អត្រានេះលើសពី ${LEGAL_CAP}% ក្នុងមួយឆ្នាំ។ បន្តទេ?`))return;
+  const o={...f,principal:rnd(+f.principal,f.currency),rate:+f.rate||0,fixed:isFixed(f)?rnd(+f.fixed,f.currency):0,periods:Math.floor(+f.periods),id:uid(),no:`L${y}-${String(n).padStart(4,'0')}`,payments:[],signs:{}};
+  if(await save('loans',o))go('loan',o.id);
+}
+async function delLoan(id){if(!confirm('លុបកម្ចីនេះ?'))return;await grouped(async()=>{for(const f of await store.files(id))await store.del('files',f.id);await store.del('loans',id);});await refresh();go('loans');}
+const getLoan=id=>JSON.parse(JSON.stringify(loans.find(l=>l.id===id)));
+async function pay(e,id){
+  const f=form(e),l=getLoan(id),k=calc(l),amt=rnd(+f.amount,l.currency);
+  if(!(amt>0)||amt>k.remaining)return alert('ចំនួនទឹកប្រាក់មិនត្រឹមត្រូវ');
+  l.payments.push({id:uid(),date:f.date,amount:amt,note:f.note});
+  if(await save('loans',l))go('loan',id);
+}
+async function payoff(id){
+  const l=getLoan(id),k=calc(l),amt=rnd(k.outP+k.offI,l.currency);
+  if(!confirm(`បង់ផ្ដាច់ ${money(amt,l.currency)} នៅថ្ងៃនេះ?`))return;
+  l.payments.push({id:uid(),date:today(),amount:amt,type:'payoff',principal:k.outP,interest:k.offI,note:''});
+  if(await save('loans',l))go('loan',id);
+}
+async function delPay(id,pid){
+  const l=getLoan(id),p=l.payments.find(p=>p.id===pid);
+  if(p.type!=='payoff'&&l.payments.some(x=>x.type==='payoff'))return alert('សូមលុបការបង់ផ្ដាច់ជាមុនសិន');
+  if(!confirm('លុបការបង់ប្រាក់នេះ?'))return;
+  l.payments=l.payments.filter(x=>x.id!==pid);if(await save('loans',l))go('loan',id);
+}
+async function saveSettings(e){S={...S,id:'main',...form(e)};if(await save('settings',S)){alert('បានរក្សាទុក');render();}}
+
+async function addUser(e){
+  const f=form(e),el=e.target,name=f.username.trim().toLowerCase();
+  if((await store.all('users')).some(u=>u.username.toLowerCase()===name))return alert('ឈ្មោះចូលប្រើនេះមានរួចហើយ');
+  const u=store.cloud?{id:f.uidv.trim(),name:f.name.trim(),username:name,role:'staff',active:true}:await makeUser(f,'staff');
+  if(await save('users',u))render();
+}
+async function toggleUser(id){const u=await store.get('users',id);if(await save('users',{...u,active:!u.active}))render();}
+async function resetPass(id){
+  const pass=prompt('ពាក្យសម្ងាត់ថ្មី (៦ តួឡើង)');if(!pass)return;
+  if(pass.length<6)return alert('ខ្លីពេក');
+  const u=await store.get('users',id),salt=newSalt();
+  if(await save('users',{...u,salt,hash:await hashPass(pass,salt)}))alert('បានប្ដូរ');
+}
+
+/* ---------- ឯកសារ និងរូបភាព ---------- */
+const docsCard=(owner,types)=>`<div class="card"><h3>${ic('camera')}ឯកសារភ្ជាប់</h3><div class="row"><div><label>ប្រភេទ<select id="ftype">${types.map(t=>`<option>${t}</option>`).join('')}</select></label></div><div><label>${ic('camera')} ថតរូប<input type="file" accept="image/*" capture="environment" onchange="upload(this,'${owner}')"></label></div><div><label>ជ្រើសឯកសារ (រូប/PDF)<input type="file" accept="image/*,application/pdf" multiple onchange="upload(this,'${owner}')"></label></div></div><div class="thumbs" id="files"></div></div>`;
+const readURL=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(f);});
+async function shrink(file,max=1400,type='image/jpeg'){
+  if(!file.type.startsWith('image/')){
+    if(file.size>700000)throw new Error('PDF ត្រូវតូចជាង 700KB');
+    return readURL(file);
+  }
+  const img=new Image();img.src=await readURL(file);await img.decode();
+  for(let size=max,q=.8;;size*=.8){
+    const s=Math.min(1,size/Math.max(img.width,img.height)),c=document.createElement('canvas');
+    c.width=img.width*s;c.height=img.height*s;const x=c.getContext('2d');
+    x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+    const out=c.toDataURL(type,q);if(out.length<900000)return out;
+  }
+}
+async function upload(input,owner){
+  try{for(const f of input.files){await store.put('files',{id:uid(),owner,type:$('#ftype').value,name:f.name,date:today(),data:await shrink(f)});}}
+  catch(e){alert(e.message||e);}
+  input.value='';showFiles(owner);
+}
+let shown=[];
+async function showFiles(owner){
+  shown=await store.files(owner);const el=$('#files');if(!el)return;
+  el.innerHTML=shown.map((f,i)=>`<div class="thumb">${f.data.startsWith('data:image/')?`<img src="${f.data}" onclick="openFile(${i})" alt="">`:`<button class="s" onclick="openFile(${i})">${ic('file')}បើក PDF</button>`}<div><b>${esc(f.type)}</b><br>${dmy(f.date)}</div><a href="${f.data}" download="${esc(f.name)}">ទាញយក</a> · <a href="#" onclick="delFile('${f.id}','${owner}');return false">លុប</a></div>`).join('')||'<span class="muted">មិនទាន់មានឯកសារ</span>';
+}
+async function openFile(i){const u=URL.createObjectURL(await (await fetch(shown[i].data)).blob());window.open(u,'_blank');}
+async function delFile(id,owner){if(confirm('លុបឯកសារនេះ?')){await store.del('files',id);showFiles(owner);}}
+
+/* ---------- ហត្ថលេខា / មេដៃ ---------- */
+let drawn=false;
+function initPad(){
+  const c=$('#pad'),x=c.getContext('2d');let on=false;drawn=false;
+  const pos=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*c.width/r.width,(e.clientY-r.top)*c.height/r.height]};
+  c.onpointerdown=e=>{on=true;c.setPointerCapture(e.pointerId);x.lineWidth=2.5;x.lineCap='round';x.beginPath();x.moveTo(...pos(e))};
+  c.onpointermove=e=>{if(on){x.lineTo(...pos(e));x.stroke();drawn=true}};
+  c.onpointerup=c.onpointercancel=()=>on=false;
+}
+function clearPad(){const c=$('#pad');c.getContext('2d').clearRect(0,0,c.width,c.height);drawn=false;}
+/* រក្សាទុកហត្ថលេខា/មេដៃជាឯកសារដាច់ដោយឡែក ដើម្បីកុំឱ្យទិន្នន័យកម្ចីធំពេក */
+async function putMark(loanId,kind,data){
+  const who=$('#who').value;
+  try{await store.put('files',{id:`${loanId}_${who}_${kind}`,owner:loanId,type:(kind==='thumb'?'ស្នាមមេដៃ - ':'ហត្ថលេខា - ')+$('#who').selectedOptions[0].text,mark:{who,kind},name:`${who}-${kind}.png`,date:today(),data});
+    alert('បានរក្សាទុក');showFiles(loanId);}catch(e){alert(e.message||e);}
+}
+function saveSign(id){if(!drawn)return alert('សូមចុះហត្ថលេខាជាមុនសិន');putMark(id,'sign',$('#pad').toDataURL('image/png'));}
+async function thumbUpload(input,id){if(input.files[0])await putMark(id,'thumb',await shrink(input.files[0],600));input.value='';}
+
+/* ---------- តារាង កិច្ចសន្យា បោះពុម្ព ---------- */
+function scheduleTable(l,k){
+  const m=v=>money(v,l.currency),t=today();
+  return table(['ល.រ','ថ្ងៃកំណត់','ប្រាក់ដើម','ការប្រាក់','សរុប','ដើមនៅសល់','បានបង់','ស្ថានភាព'],k.rows.map(x=>{
+    const p=rnd(x.paidP+x.paidI,l.currency);
+    const s=p>=x.total?'✓ បានបង់':k.closed?'បង់ផ្ដាច់':x.due<t?'<span class="late">យឺត</span>':p>0?'បង់ខ្លះ':'';
+    return `<tr><td>${x.no}</td><td>${dmy(x.due)}</td><td class="n">${m(x.principal)}</td><td class="n">${m(x.interest)}</td><td class="n">${m(x.total)}</td><td class="n">${m(x.balance)}</td><td class="n">${m(p)}</td><td>${s}</td></tr>`;}),
+    label(`សរុប ${k.rows.length} គ្រា`,2)+['principal','interest','total'].map(f=>td(m(k.rows.reduce((a,x)=>a+x[f],0)))).join('')+'<td></td>'+td(m(k.paid))+`<td>${k.closed?'បង់ផ្ដាច់ / រួចរាល់':'នៅសល់ '+m(k.remaining)}</td>`);
+}
+function printHTML(h){$('#print').innerHTML=`<div class="doc">${h}</div>`;
+  Promise.all([...document.querySelectorAll('#print img')].map(i=>i.decode().catch(()=>{}))).then(()=>window.print());}
+const KINGDOM='<h4>ព្រះរាជាណាចក្រកម្ពុជា</h4><h4>ជាតិ សាសនា ព្រះមហាក្សត្រ</h4><div style="text-align:center">❖❖❖</div>';
+async function contractHTML(id){
+  const l=loans.find(x=>x.id===id),k=calc(l),c=cust(l.customer),m=v=>money(v,l.currency),u=l.freq==='daily'?'ថ្ងៃ':'ខែ';
+  const marks=(await store.files(id)).filter(f=>f.mark);
+  const box=(title,name,who)=>`<div><b>${title}</b><div class="box">${marks.filter(f=>f.mark.who===who).map(f=>`<img src="${f.data}" width="90" alt="">`).join('')}</div>ឈ្មោះ ${esc(name)||'........................'}</div>`;
+  return `${KINGDOM}<h1>កិច្ចសន្យាខ្ចីប្រាក់</h1><p style="text-align:center">លេខ ${esc(l.no)}</p>
+  <p><b>ភាគី «ក» (អ្នកឱ្យខ្ចី)៖</b> ឈ្មោះ ${esc(S.name)||'................'} អត្តសញ្ញាណប័ណ្ណលេខ ${esc(S.idno)||'................'} ទូរស័ព្ទ ${esc(S.phone)||'................'} អាសយដ្ឋាន ${esc(S.address)||'................'}។</p>
+  <p><b>ភាគី «ខ» (អ្នកខ្ចី)៖</b> ឈ្មោះ ${esc(c.name)} ភេទ ${esc(c.gender)} ${c.dob?'កើតថ្ងៃទី '+dmy(c.dob):''} អត្តសញ្ញាណប័ណ្ណលេខ ${esc(c.idno)} ទូរស័ព្ទ ${esc(c.phone)} អាសយដ្ឋាន ${esc(c.address)}។</p>
+  <p>ភាគីទាំងពីរបានព្រមព្រៀងគ្នាដោយស្ម័គ្រចិត្ត ដូចខាងក្រោម៖</p>
+  <p><b>ប្រការ ១៖</b> ភាគី «ក» ឱ្យភាគី «ខ» ខ្ចីប្រាក់ចំនួន <b>${m(l.principal)}</b> នៅថ្ងៃទី ${dmy(l.start)}។ ភាគី «ខ» ទទួលស្គាល់ថាបានទទួលប្រាក់គ្រប់ចំនួន។</p>
+  <p><b>ប្រការ ២៖</b> ការប្រាក់ ${rateText(l)} (ស្មើ ${annual(l).toFixed(2)}% ក្នុងមួយឆ្នាំ)${l.freq==='daily'?' គិតជាប្រចាំថ្ងៃ':''}។ របៀបបង់៖ ${METHOD[l.method]}។</p>
+  <p><b>ប្រការ ៣៖</b> រយៈពេល ${l.periods} ${u} ចាប់ពីថ្ងៃទី ${dmy(l.start)} ដល់ថ្ងៃទី ${dmy(k.rows.at(-1).due)}។ ភាគី «ខ» បង់ប្រាក់${FREQ[l.freq]} តាមតារាងបង់ប្រាក់ដែលភ្ជាប់ ដែលជាផ្នែកមួយនៃកិច្ចសន្យានេះ។ ការប្រាក់សរុប ${m(k.totalInterest)} ប្រាក់ត្រូវបង់សរុប <b>${m(rnd(+l.principal+k.totalInterest,l.currency))}</b>។</p>
+  <p><b>ប្រការ ៤៖</b> ទ្រព្យធានា៖ ${esc(l.collateral)||'គ្មាន'}។ អ្នកធានា៖ ${esc(l.guarantor)||'គ្មាន'}។</p>
+  <p><b>ប្រការ ៥៖</b> ភាគី «ខ» អាចបង់ផ្ដាច់មុនកាលកំណត់ ដោយបង់ប្រាក់ដើមនៅសល់ ការប្រាក់ដែលដល់កំណត់ និងការប្រាក់នៃគ្រាបច្ចុប្បន្ន។</p>
+  <p><b>ប្រការ ៦៖</b> ករណីបង់យឺត ភាគីទាំងពីរត្រូវពិភាក្សាគ្នាជាមុន។ ប្រសិនបើមិនអាចសម្រុះសម្រួលបាន ត្រូវដោះស្រាយតាមច្បាប់ជាធរមាននៃព្រះរាជាណាចក្រកម្ពុជា។</p>
+  <p><b>ប្រការ ៧៖</b> លក្ខខណ្ឌបន្ថែម៖ ${esc(l.note)||'គ្មាន'}។</p>
+  <p><b>ប្រការ ៨៖</b> ប្រសិនបើ ភាគី «ខ» មិនបង់ប្រាក់ នោះទេ ភាគី «ខ» យល់ព្រមទទួលទោសតាមច្បាប់នៃព្រះរាជាណាចក្រកម្ពុជា ជាកំហិតដោយមិនមានការប្រកែក ឬតវ៉ាឡើយ។</p>
+  <p>កិច្ចសន្យានេះធ្វើជា ០២ ច្បាប់ ភាគីនីមួយៗរក្សាទុក ០១ ច្បាប់។ ភាគីទាំងពីរបានអាន យល់ច្បាស់ ហើយផ្ដិតមេដៃទុកជាភស្តុតាង។</p>
+  <p style="text-align:right">ធ្វើនៅ ................ ថ្ងៃទី ..... ខែ ........ ឆ្នាំ ........</p>
+  <div class="sign">${box('ស្នាមមេដៃ ភាគី «ក»',S.name,'lender')}${box('ស្នាមមេដៃ ភាគី «ខ»',c.name,'borrower')}${box('អ្នកធានា',l.guarantor,'guarantor')}${box('សាក្សីទី១',l.witness1,'witness1')}${box('សាក្សីទី២',l.witness2,'witness2')}</div>
+  <div style="break-before:page"><h4>តារាងបង់ប្រាក់ ${esc(l.no)}</h4>${scheduleTable(l,k)}</div>`;
+}
+async function printContract(id){printHTML(await contractHTML(id));}
+function printSchedule(id){const l=loans.find(x=>x.id===id),c=cust(l.customer);
+  printHTML(`${KINGDOM}<h1>តារាងបង់ប្រាក់</h1><p>លេខកិច្ចសន្យា ${esc(l.no)} · អ្នកខ្ចី ${esc(c.name)} · ${esc(c.phone)}<br>ប្រាក់ដើម ${money(l.principal,l.currency)} · ការប្រាក់ ${rateText(l)} · បង់${FREQ[l.freq]}</p>${scheduleTable(l,calc(l))}`);}
+function receipt(id,pid){const l=loans.find(x=>x.id===id),p=l.payments.find(x=>x.id===pid),k=calc(l),m=v=>money(v,l.currency);
+  printHTML(`<h1>បង្កាន់ដៃទទួលប្រាក់</h1><p>កិច្ចសន្យា ${esc(l.no)}<br>ទទួលពី ${esc(cust(l.customer).name)}<br>ថ្ងៃបង់ ${dmy(p.date)}<br>ចំនួន <b>${m(p.amount)}</b> (ដើម ${m(k.splits[pid].principal)} / ការប្រាក់ ${m(k.splits[pid].interest)})<br>នៅត្រូវបង់បច្ចុប្បន្ន ${m(k.remaining)}</p><div class="sign"><div>អ្នកបង់<div class="box"></div></div><div>អ្នកទទួល<div class="box"></div></div></div>`);}
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();}
+async function wordContract(id){const l=loans.find(x=>x.id===id);
+  download(l.no+'.doc',`\ufeff<html><head><meta charset="utf-8"><style>body{font-family:'Khmer OS Siemreap';font-size:11pt}h1,h4{text-align:center}table{border-collapse:collapse}td,th{border:1px solid #000;padding:3px}tr.sum td{font-weight:bold;background:#eee}</style></head><body>${await contractHTML(id)}</body></html>`,'application/msword');}
+
+/* ---------- របាយការណ៍ ---------- */
+function report({from,to,freq}){
+  const list=loans.filter(l=>!freq||l.freq===freq),inR=d=>d>=from&&d<=to;
+  const pays=list.flatMap(l=>{const k=calc(l);return(l.payments||[]).filter(p=>inR(p.date)).map(p=>({l,p,s:k.splits[p.id]}))}).sort((a,b)=>a.p.date.localeCompare(b.p.date));
+  const out=list.filter(l=>inR(l.start)),late=list.filter(l=>calc(l).overdue>0);
+  const sumP=(f)=>['USD','KHR'].map(c=>money(pays.filter(x=>x.l.currency===c).reduce((a,x)=>a+f(x),0),c)).join('<br>');
+  const html=`<p>ពី ${dmy(from)} ដល់ ${dmy(to)}</p><div class="grid">${[['ប្រាក់ផ្ដល់ចេញ',byCur(out,l=>+l.principal)],['ប្រាក់ប្រមូលបាន',sumP(x=>+x.p.amount)],['ក្នុងនោះ ប្រាក់ដើម',sumP(x=>x.s.principal)],['ក្នុងនោះ ការប្រាក់',sumP(x=>x.s.interest)]].map(([a,b],i)=>kpi(i,['wallet','money','chart','check'][i],a,b)).join('')}</div>
+  <div class="card"><h3>ការបង់ប្រាក់ក្នុងអំឡុងពេល</h3>${table(['ថ្ងៃ','លេខ','អតិថិជន','ទឹកប្រាក់','ដើម','ការប្រាក់'],pays.map(({l,p,s})=>`<tr><td>${dmy(p.date)}</td><td>${esc(l.no)}</td><td>${esc(cust(l.customer).name)}</td><td class="n">${money(p.amount,l.currency)}</td><td class="n">${money(s.principal,l.currency)}</td><td class="n">${money(s.interest,l.currency)}</td></tr>`),label(`សរុប ${pays.length} ដង`,3)+[x=>+x.p.amount,x=>x.s.principal,x=>x.s.interest].map(f=>td(sumCur(pays,x=>x.l.currency,f))).join(''))}</div>
+  <div class="card"><h3>កម្ចីផ្ដល់ថ្មី</h3>${loanTable(out)}</div>
+  <div class="card"><h3>កម្ចីយឺតយ៉ាវ (គិតត្រឹមថ្ងៃនេះ)</h3>${table(['លេខ','អតិថិជន','ទូរស័ព្ទ','ប្រាក់យឺត'],late.map(l=>`<tr><td>${esc(l.no)}</td><td>${esc(cust(l.customer).name)}</td><td>${esc(cust(l.customer).phone)}</td><td class="n">${money(calc(l).overdue,l.currency)}</td></tr>`),label(`សរុប ${late.length} កម្ចី`,3)+td(sumCur(late,l=>l.currency,l=>calc(l).overdue)))}</div>`;
+  return {html,pays};
+}
+function printReport(){const d=document.createElement('div');d.innerHTML=report(arg).html;d.querySelectorAll('button').forEach(b=>b.replaceWith(b.textContent));printHTML('<h1>របាយការណ៍ប្រាក់កម្ចី</h1>'+d.innerHTML);}
+function csv(){
+  const q=v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`};
+  const rows=[['ថ្ងៃ','លេខ','អតិថិជន','រូបិយប័ណ្ណ','ទឹកប្រាក់','ប្រាក់ដើម','ការប្រាក់'],...report(arg).pays.map(({l,p,s})=>[p.date,l.no,cust(l.customer).name,l.currency,p.amount,s.principal,s.interest])];
+  download(`report_${arg.from}_${arg.to}.csv`,'\ufeff'+rows.map(r=>r.map(q).join(',')).join('\n'),'text/csv');
+}
+async function backup(){
+  const files=[];for(const o of [...customers,...loans])files.push(...await store.files(o.id));
+  download(`backup_${today()}.json`,JSON.stringify({customers,loans,files,settings:[S]}),'application/json');
+}
+async function restore(input){
+  try{const d=JSON.parse(await input.files[0].text());
+    if(!confirm('បញ្ចូលទិន្នន័យពី Backup? ទិន្នន័យមាន ID ដូចគ្នានឹងត្រូវសរសេរជាន់។'))return;
+    for(const n of ['customers','loans','files','settings'])for(const o of d[n]||[]){
+      /* ទទួលតែ ID និងឯកសារដែលមានទម្រង់ត្រឹមត្រូវ */
+      if(!/^[\w-]+$/.test(o.id))continue;
+      if(n==='files'&&!/^data:(image\/(png|jpeg)|application\/pdf);base64,[A-Za-z0-9+/=]+$/.test(o.data))continue;
+      if(n==='loans'){if(!/^[\w-]+$/.test(o.customer))continue;o.rate=+o.rate||0;o.fixed=+o.fixed||0;o.periods=+o.periods;o.principal=+o.principal;
+        if(!(o.periods>=1&&o.periods<=1000)||!/^\d{4}-\d\d-\d\d$/.test(o.start)||!FREQ[o.freq]||!METHOD[o.method])continue;
+        if((o.payments||[]).some(p=>!/^[\w-]+$/.test(p.id)||!/^\d{4}-\d\d-\d\d$/.test(p.date)))continue;}
+      await store.put(n,o);
+    }
+    await refresh();go('dash');
+  }catch(e){alert('ឯកសារ Backup មិនត្រឹមត្រូវ');}
+}
+
+/* ---------- ចាប់ផ្ដើម ---------- */
+async function start(){
+  if(!start.timer)start.timer=setInterval(async()=>{if(!me)return;await refresh();notify();},3600000);
+  await refresh();
+  if(!FIREBASE_CONFIG&&isAdmin()&&!loans.length&&!customers.length&&!S.noDemo){await seedDemo();await refresh();}
+  render();notify();
+}
+(async()=>{
+  if(!FIREBASE_CONFIG){
+    store=tracked(await localStore());
+    $('#mode').textContent=store.persistent?'· ទិន្នន័យក្នុង Browser នេះ':'· សាកល្បង៖ ទិន្នន័យនឹងបាត់ពេលបិទ';
+    return localAuth();
+  }
+  try{store=tracked(await cloudStore());store.authUid=()=>(firebase.auth().currentUser||{}).uid||'';}catch(e){set('មិនអាចភ្ជាប់ Firebase បានទេ');return;}
+  $('#mode').textContent='· Cloud';
+  firebase.auth().onAuthStateChanged(async u=>{
+    if(u){try{await cloudProfile(u);if(!ss.get('logged')){ss.set('logged','1');await writeLog('login');}await start()}catch(e){me=null;set(`<div class="card">ចូលប្រើមិនបាន៖ ${esc(e.code||e.message)}<p class="muted">បើឃើញ permission-denied សូមពិនិត្យថា Firestore Rules ត្រូវបាន Publish ហើយ។</p><button onclick="firebase.auth().signOut()">ចាកចេញ</button></div>`)}return;}
+    $('#nav').innerHTML='';
+    set(`<form class="card" style="max-width:340px;margin:40px auto" onsubmit="login(event)"><h3>ចូលប្រើប្រាស់</h3><label>Email<input type="email" name="e" required></label><label>Password<input type="password" name="p" required></label><div class="row"><button>ចូល</button></div></form>`);
+  });
+})();
+function login(ev){const f=form(ev);firebase.auth().signInWithEmailAndPassword(f.e,f.p).catch(e=>alert('ចូលមិនបាន៖ '+(e.code||e.message)));}
+</script>
+</body>
+</html>
