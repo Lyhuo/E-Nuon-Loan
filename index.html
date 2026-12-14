@@ -871,7 +871,6 @@ async function start(){
     return localAuth();
   }
   try{store=tracked(await cloudStore());store.authUid=()=>(firebase.auth().currentUser||{}).uid||'';}catch(e){set('មិនអាចភ្ជាប់ Firebase បានទេ');return;}
-  $('#mode').textContent='· Cloud';
   firebase.auth().onAuthStateChanged(async u=>{
     if(u){try{await cloudProfile(u);if(!ss.get('logged')){ss.set('logged','1');await writeLog('login');}await start()}catch(e){me=null;set(`<div class="card">ចូលប្រើមិនបាន៖ ${esc(e.code||e.message)}<p class="muted">បើឃើញ permission-denied សូមពិនិត្យថា Firestore Rules ត្រូវបាន Publish ហើយ។</p><button onclick="firebase.auth().signOut()">ចាកចេញ</button></div>`)}return;}
     $('#nav').innerHTML='';$('#userbox').innerHTML='';
